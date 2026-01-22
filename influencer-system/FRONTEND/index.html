@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Influencer Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-chart-line"></i> InfluencerConnect</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('influencers')">Find Influencers</a>
+                <a href="#" onclick="showSection('campaigns')">Campaigns</a>
+                <a href="#" onclick="showSection('login')" id="login-btn">Login</a>
+                <a href="#" onclick="showSection('register')" id="register-btn">Register</a>
+                <div id="user-menu" style="display: none;">
+                    <span id="user-name"></span>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home-section" class="section active">
+            <div class="hero">
+                <h2>Connect Brands with Influencers</h2>
+                <p>A centralized platform for transparent influencer marketing</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showSection('register')">Get Started</button>
+                    <button class="btn-secondary" onclick="showSection('influencers')">Browse Influencers</button>
+                </div>
+            </div>
+            
+            <div class="features">
+                <h3>Key Features</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Influencer Discovery</h4>
+                        <p>Find influencers by category, followers, and engagement rate</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h4>Campaign Management</h4>
+                        <p>Create and manage marketing campaigns efficiently</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h4>Direct Communication</h4>
+                        <p>Chat directly with influencers and brands</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <h4>Performance Analytics</h4>
+                        <p>Track campaign performance with detailed metrics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login-section" class="section">
+            <div class="auth-form">
+                <h2>Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="showSection('register')">Register here</a></p>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register-section" class="section">
+            <div class="auth-form">
+                <h2>Create Your Account</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label>Account Type</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="user_type" value="influencer" checked>
+                                <i class="fas fa-user-check"></i> Influencer
+                            </label>
+                            <label>
+                                <input type="radio" name="user_type" value="brand">
+                                <i class="fas fa-building"></i> Brand
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-username">Username</label>
+                        <input type="text" id="reg-username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    
+                    <!-- Influencer Specific Fields -->
+                    <div id="influencer-fields">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category">
+                                <option value="fashion">Fashion</option>
+                                <option value="beauty">Beauty</option>
+                                <option value="tech">Technology</option>
+                                <option value="gaming">Gaming</option>
+                                <option value="lifestyle">Lifestyle</option>
+                                <option value="food">Food</option>
+                                <option value="travel">Travel</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Brand Specific Fields -->
+                    <div id="brand-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="company-name">Company Name</label>
+                            <input type="text" id="company-name">
+                        </div>
+                        <div class="form-group">
+                            <label for="industry">Industry</label>
+                            <input type="text" id="industry">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                <p>Already have an account? <a href="#" onclick="showSection('login')">Login here</a></p>
+            </div>
+        </section>
+
+        <!-- Influencers Section -->
+        <section id="influencers-section" class="section">
+            <h2>Find Influencers</h2>
+            <div class="search-filters">
+                <input type="text" id="search-input" placeholder="Search influencers...">
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="beauty">Beauty</option>
+                    <option value="tech">Technology</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="lifestyle">Lifestyle</option>
+                    <option value="food">Food</option>
+                    <option value="travel">Travel</option>
+                </select>
+                <input type="number" id="min-followers" placeholder="Min Followers" min="0">
+                <input type="number" id="max-price" placeholder="Max Budget ($)" min="0">
+                <button class="btn-primary" onclick="searchInfluencers()">Search</button>
+            </div>
+            
+            <div class="influencers-grid" id="influencers-list">
+                <!-- Influencers will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Campaigns Section -->
+        <section id="campaigns-section" class="section">
+            <h2>Campaigns</h2>
+            <div id="campaigns-content">
+                <p>Login as a brand to create and manage campaigns.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Influencer Management System &copy; 2023 - College Project</p>
+            <p>Modules: User Auth, Profile Management, Bidding, Discovery, Communication, Payment, Admin</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
